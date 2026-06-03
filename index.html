@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Untuk Ayah dan Ibu</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500&family=Parisienne&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --gold:#c9a66b;
+    --cream:#f5f1ea;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    font-family:'Inter',sans-serif;
+    background:#181512;
+}
+
+/* WELCOME SCREEN */
+
+#welcome{
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    background:
+    linear-gradient(
+        135deg,
+        #2a211b,
+        #5a4634,
+        #2a211b
+    );
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    transition:1s;
+}
+
+.welcome-content{
+    width:min(90%,700px);
+}
+
+.welcome-content h1{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(3rem,8vw,5rem);
+}
+
+.welcome-content p{
+    margin-top:20px;
+    color:#e5d8c7;
+    line-height:1.8;
+}
+
+.start-btn{
+    margin-top:40px;
+    border:none;
+    padding:15px 35px;
+    border-radius:999px;
+    cursor:pointer;
+    background:var(--gold);
+    color:white;
+    font-size:1rem;
+}
+
+/* SLIDES */
+
+.slider{
+    display:flex;
+    width:500vw;
+    height:100vh;
+    transition:transform .9s cubic-bezier(.77,0,.18,1);
+}
+
+.slide{
+    width:100vw;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:30px;
+    color:white;
+    position:relative;
+}
+
+.slide::before{
+    content:"";
+    position:absolute;
+    inset:0;
+
+    background:
+    radial-gradient(circle at top left,
+    rgba(255,255,255,.08),
+    transparent 40%),
+
+    radial-gradient(circle at bottom right,
+    rgba(201,166,107,.15),
+    transparent 45%);
+}
+
+.slide1{
+    background:linear-gradient(135deg,#2f241b,#4c3b2d);
+}
+
+.slide2{
+    background:linear-gradient(135deg,#382d25,#201c18);
+}
+
+.slide3{
+    background:linear-gradient(135deg,#2b2723,#181512);
+}
+
+.slide4{
+    background:linear-gradient(135deg,#423326,#241d18);
+}
+
+.slide5{
+    background:linear-gradient(135deg,#5a4634,#241d18);
+}
+
+.content{
+    width:min(90%,850px);
+    position:relative;
+    z-index:5;
+    animation:fadeUp 1.2s ease;
+}
+
+h2{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(2.2rem,7vw,4rem);
+    margin-bottom:25px;
+}
+
+.line{
+    width:120px;
+    height:2px;
+    background:var(--gold);
+    margin:0 auto 25px;
+}
+
+p{
+    font-size:clamp(1rem,3vw,1.2rem);
+    line-height:2;
+    color:#eee4d8;
+}
+
+.signature{
+    margin-top:40px;
+    font-family:'Parisienne',cursive;
+    font-size:clamp(2rem,6vw,3.2rem);
+    color:#e9d4a6;
+}
+
+.nav{
+    position:fixed;
+    bottom:25px;
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    gap:10px;
+    z-index:100;
+}
+
+.dot{
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,.6);
+}
+
+.dot.active{
+    background:var(--gold);
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+</style>
+</head>
+<body>
+
+<div id="welcome">
+
+    <div class="welcome-content">
+
+        <h1>Untuk Ayah dan Ibu</h1>
+
+        <p>
+            Ada banyak hal yang ingin kusampaikan.
+            Tidak semuanya bisa terucap dalam percakapan sehari-hari.
+            Karena itu, izinkan aku menyampaikannya melalui surat sederhana ini.
+        </p>
+
+        <button class="start-btn" id="startBtn">
+            Buka Surat
+        </button>
+
+    </div>
+
+</div>
+
+<audio id="music" loop>
+    <source src="membasuh.mp3" type="audio/mpeg">
+</audio>
+
+<div class="slider" id="slider">
+
+    <section class="slide slide1">
+        <div class="content">
+            <h2>Untuk Ayah dan Ibu</h2>
+            <div class="line"></div>
+
+            <p>
+                Surat ini mungkin sederhana,
+                namun setiap kalimat di dalamnya
+                ditulis dengan penuh rasa syukur.
+            </p>
+        </div>
+    </section>
+
+    <section class="slide slide2">
+        <div class="content">
+            <h2>Tentang Waktu yang Telah Diberikan</h2>
+            <div class="line"></div>
+
+            <p>
+                Sejak kecil, Ayah dan Ibu telah memberikan
+                begitu banyak waktu untukku.
+                Waktu yang mungkin tidak pernah bisa dihitung jumlahnya.
+                Dari mengajariku berjalan,
+                mendampingiku belajar,
+                hingga tetap mengkhawatirkanku
+                bahkan ketika aku mulai tumbuh dewasa.
+            </p>
+        </div>
+    </section>
+
+    <section class="slide slide3">
+        <div class="content">
+            <h2>Tentang Pengorbanan</h2>
+            <div class="line"></div>
+
+            <p>
+                Dulu aku sering menganggap banyak hal
+                sebagai sesuatu yang biasa.
+                Namun seiring bertambahnya usia,
+                aku mulai memahami bahwa
+                di balik setiap kemudahan yang kurasakan,
+                ada kerja keras dan pengorbanan
+                yang dilakukan dengan tulus.
+            </p>
+        </div>
+    </section>
+
+    <section class="slide slide4">
+        <div class="content">
+            <h2>Yang Mungkin Jarang Terucapkan</h2>
+            <div class="line"></div>
+
+            <p>
+                Terima kasih karena selalu menjadi tempat pulang
+                yang paling nyaman.
+                <br><br>
+                Terima kasih karena tetap percaya kepadaku
+                ketika aku belum percaya pada diriku sendiri.
+                <br><br>
+                Terima kasih karena tidak pernah berhenti
+                mendoakan yang terbaik untukku.
+            </p>
+        </div>
+    </section>
+
+    <section class="slide slide5">
+        <div class="content">
+            <h2>Doa Untuk Ayah dan Ibu</h2>
+            <div class="line"></div>
+
+            <p>
+                Semoga Ayah dan Ibu selalu diberikan kesehatan,
+                kebahagiaan, dan umur yang penuh keberkahan.
+                <br><br>
+                Semoga setiap kebaikan yang telah diberikan
+                menjadi amal yang terus mengalir.
+                <br><br>
+                Aku akan terus berusaha menjadi pribadi
+                yang dapat membanggakan Ayah dan Ibu.
+            </p>
+
+            <div class="signature">
+                Dengan penuh hormat,<br>
+                Anakmu
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<div class="nav">
+    <div class="dot active"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+</div>
+
+<script>
+
+const slider = document.getElementById("slider");
+const dots = document.querySelectorAll(".dot");
+const music = document.getElementById("music");
+
+let current = 0;
+
+function updateSlide(){
+
+    slider.style.transform =
+    `translateX(-${current * 100}vw)`;
+
+    dots.forEach(dot=>{
+        dot.classList.remove("active");
+    });
+
+    dots[current].classList.add("active");
+}
+
+function nextSlide(){
+
+    if(current < 4){
+        current++;
+        updateSlide();
+    }
+}
+
+function prevSlide(){
+
+    if(current > 0){
+        current--;
+        updateSlide();
+    }
+}
+
+/* SWIPE HP */
+
+let startX = 0;
+
+document.addEventListener("touchstart",(e)=>{
+
+    startX = e.touches[0].clientX;
+
+});
+
+document.addEventListener("touchend",(e)=>{
+
+    let endX = e.changedTouches[0].clientX;
+
+    if(startX - endX > 50){
+        nextSlide();
+    }
+
+    if(endX - startX > 50){
+        prevSlide();
+    }
+
+});
+
+/* KEYBOARD */
+
+document.addEventListener("keydown",(e)=>{
+
+    if(e.key === "ArrowRight"){
+        nextSlide();
+    }
+
+    if(e.key === "ArrowLeft"){
+        prevSlide();
+    }
+
+});
+
+/* START BUTTON */
+
+document.getElementById("startBtn")
+.addEventListener("click",async()=>{
+
+    document.getElementById("welcome")
+    .style.opacity = "0";
+
+    setTimeout(()=>{
+        document.getElementById("welcome")
+        .style.display = "none";
+    },1000);
+
+    try{
+
+        await music.play();
+
+        music.volume = 0;
+
+        let vol = 0;
+
+        const fade = setInterval(()=>{
+
+            if(vol < 1){
+
+                vol += 0.02;
+
+                music.volume = vol;
+
+            }else{
+
+                clearInterval(fade);
+
+            }
+
+        },200);
+
+    }catch(err){
+
+        console.log(err);
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
